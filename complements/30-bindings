@@ -102,6 +102,17 @@ function fzf-node-kill() {
 zle -N fzf-node-kill
 bindkey -M viins '^[N' fzf-node-kill
 
+# Move between worktrees and apps in a mono repo
+function fzf-mono-cd() {
+  local dir
+  dir=$(mono-picker) || { zle redraw-prompt; return }
+  [[ ${dir} && -d ${dir} ]] && cd -- "${dir}"
+  zle redraw-prompt
+}
+zle -N fzf-mono-cd
+bindkey -M viins '^[L' fzf-mono-cd
+bindkey -M viins '^[M' fzf-mono-cd
+
 # Atuin (history manager)
 if [[ $(command -v atuin) ]]; then
   export ATUIN_NOBIND="true"
